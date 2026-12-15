@@ -1,0 +1,15 @@
+{
+  // Checks the installed package's declarations (skipLibCheck off) as a
+  // Node ESM consumer resolves them.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": ["node"]
+  },
+  "files": ["types.ts"]
+}

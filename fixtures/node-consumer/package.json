@@ -1,0 +1,16 @@
+{
+  "name": "node-consumer-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node index.mjs",
+    "typecheck": "tsc -p tsconfig.nodenext.json && tsc -p tsconfig.bundler.json"
+  },
+  "dependencies": {
+    "@blocks/agent-docs": "file:../blocks-agent-docs.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}
