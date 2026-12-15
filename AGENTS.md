@@ -60,4 +60,4 @@ The `Makefile` header has the details. The `release` skill (`.agents/skills/rele
 
 ## Shipping loop
 
-Commit locally in small, plainly described commits and push nothing unless the owner asks: no `npm publish`, no deploy. Run `bun run verify` before calling work done. Keep `README.md` at the root to one line.
+Commit locally in small, plainly described commits and push nothing unless the owner asks: no `npm publish`, no deploy. Run `bun run verify` before calling work done. `README.md` at the root is a symlink to `packages/agent-docs/README.md`: edit that one, and link from it only with absolute URLs or `#` anchors, because relative links can't work in both places.
