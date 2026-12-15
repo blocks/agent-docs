@@ -1,4 +1,4 @@
-import { absoluteUrl } from '../site'
+import type { Site } from './site.js'
 
 /** How one MCP client connects to the docs' server. */
 export interface McpClientSetup {
@@ -9,28 +9,24 @@ export interface McpClientSetup {
   code: string
 }
 
-export const mcpServerName = 'blocks-policy'
-
-/**
- * Connecting the common clients to the docs' MCP server, at the configured
- * origin. The MCP page renders these, and its Markdown writes the same
- * blocks.
- */
-export function mcpSetups(): McpClientSetup[] {
-  const url = absoluteUrl('/mcp')
+/** Connecting the common clients to the docs' MCP server, for a page that says how. */
+export function mcpSetups(site: Site): McpClientSetup[] {
+  if (!site.mcp) throw new Error('The site has no `mcp` server to connect to')
+  const { name } = site.mcp
+  const url = site.absoluteUrl(site.paths.mcp)
   return [
-    { client: 'Claude Code', language: 'sh', code: `claude mcp add --transport http ${mcpServerName} ${url}` },
+    { client: 'Claude Code', language: 'sh', code: `claude mcp add --transport http ${name} ${url}` },
     {
       client: 'Cursor',
       file: '.cursor/mcp.json',
       language: 'json',
-      code: JSON.stringify({ mcpServers: { [mcpServerName]: { url } } }),
+      code: JSON.stringify({ mcpServers: { [name]: { url } } }),
     },
     {
       client: 'VS Code',
       file: '.vscode/mcp.json',
       language: 'json',
-      code: JSON.stringify({ servers: { [mcpServerName]: { type: 'http', url } } }),
+      code: JSON.stringify({ servers: { [name]: { type: 'http', url } } }),
     },
   ]
 }

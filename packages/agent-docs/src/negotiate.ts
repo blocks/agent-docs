@@ -1,6 +1,3 @@
-// Adapted from johno/june@33402905 apps/www/app/markdown/negotiate.ts.
-import { hasMarkdown, markdownHandlerPath, routeOfMarkdownPath, sitemapPath } from './routes'
-
 interface MediaRange {
   type: string
   subtype: string
@@ -53,28 +50,4 @@ export function prefersMarkdown(accept: string | null): boolean {
   const markdown = quality(ranges, 'text/markdown')
   const html = quality(ranges, 'text/html')
   return markdown.exact && markdown.q > 0 && markdown.q >= html.q
-}
-
-export type Negotiation =
-  /** Serve `href`'s Markdown representation. */
-  | { kind: 'markdown'; href: string }
-  /** An explicit `.md` URL with nothing behind it. */
-  | { kind: 'not-found' }
-  /** Serve the page as usual. */
-  | { kind: 'page' }
-
-/**
- * The one decision every request's representation comes from: an explicit
- * `.md` URL, the same URL with `Accept: text/markdown`, or the HTML page.
- */
-export function negotiate(pathname: string, accept: string | null): Negotiation {
-  // The proxy runs again on its own rewrite to the handler, so the handler's
-  // path passes through. Asked for directly, it serves the same Markdown.
-  if (pathname === markdownHandlerPath || pathname.startsWith(`${markdownHandlerPath}/`)) return { kind: 'page' }
-  if (pathname === sitemapPath) return { kind: 'page' }
-  if (pathname.endsWith('.md')) {
-    const href = routeOfMarkdownPath(pathname)
-    return href ? { kind: 'markdown', href } : { kind: 'not-found' }
-  }
-  return hasMarkdown(pathname) && prefersMarkdown(accept) ? { kind: 'markdown', href: pathname } : { kind: 'page' }
 }
