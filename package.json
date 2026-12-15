@@ -1,0 +1,26 @@
+{
+  "name": "blocks-agent-docs",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "lint": "biome lint --error-on-warnings",
+    "typecheck": "turbo run typecheck",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "pack": "bun scripts/pack-check.ts --pack-only",
+    "pack:check": "bun scripts/pack-check.ts",
+    "verify": "bun run lint && turbo run typecheck build test check && bun run pack:check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "turbo": "2.11.7",
+    "typescript": "5.9.3"
+  }
+}

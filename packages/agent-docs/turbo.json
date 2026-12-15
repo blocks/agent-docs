@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "typecheck": {
+      // tsconfig.json also includes the repository's scripts/*.ts.
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/**"]
+    },
+    "test": {
+      // readme.test.ts compares the README with the Next fixture.
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/fixtures/next-consumer/**"]
+    }
+  }
+}
